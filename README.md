@@ -171,12 +171,15 @@ Origin trust answers:
 
 Example:
 
-```text
-Browser
-    ↓
-TLS
-    ↓
-portal.example.com
+```mermaid
+flowchart TD
+
+B["Browser"]
+TLS["HTTPS / TLS"]
+O["Origin"]
+
+B --> TLS
+TLS --> O
 ```
 
 ### Publisher Trust
@@ -190,12 +193,23 @@ Publisher trust answers:
 
 Example:
 
-```text
-Organization
-      ↓
-Digital Signature
-      ↓
-Application Release
+```mermaid
+flowchart LR
+
+subgraph Current["Current Web Model"]
+    B1["Browser"]
+    T1["HTTPS / TLS"]
+    O1["Origin"]
+    B1 --> T1 --> O1
+end
+
+subgraph Proposed["Publisher Trust Model"]
+    PUB["Publisher"]
+    SIG["Digital Signature"]
+    APP["Application Release"]
+
+    PUB --> SIG --> APP
+end
 ```
 
 Both trust models are important.
@@ -212,14 +226,17 @@ The root document becomes the trust anchor for the entire web application.
 
 ### Trust Chain
 
-```text
-Publisher Certificate
-          ↓
-Signed Root Document
-          ↓
-Integrity References
-          ↓
-Executable Assets
+```mermaid
+flowchart TD
+
+CERT["Publisher Certificate"]
+HTML["Signed Root Document<br/>index.html"]
+SRI["Subresource Integrity Hashes"]
+ASSETS["JavaScript & CSS Assets"]
+
+CERT --> HTML
+HTML --> SRI
+SRI --> ASSETS
 ```
 
 The root document establishes:
@@ -283,16 +300,21 @@ CMS Verification successful
 
 ### Resulting Trust Chain
 
-```text
-Publisher Identity
-       ↓
-Digital Signature
-       ↓
-index.html
-       ↓
-SRI Hashes
-       ↓
-JavaScript and CSS Assets
+```mermaid
+flowchart TD
+
+ORG["Code-Signing Certificate"]
+SIG["CMS / PKCS#7 Signature"]
+HTML["index.html"]
+SRI["SRI Hashes"]
+JS["JavaScript Bundles"]
+CSS["Stylesheets"]
+
+ORG --> SIG
+SIG --> HTML
+HTML --> SRI
+SRI --> JS
+SRI --> CSS
 ```
 
 ---
@@ -334,10 +356,20 @@ without requiring access to internal infrastructure.
 
 Years after deployment, an auditor may verify:
 
-```text
-Root Document
-Signature
-Referenced Assets
+```mermaid
+flowchart LR
+
+SIG["Publisher Signature"]
+SRI["Subresource Integrity"]
+
+SIG --> PROV["Provenance"]
+SIG --> AUD["Auditability"]
+
+SRI --> TAMP["Tamper Detection"]
+
+PROV --> TRUST["Trusted Release"]
+AUD --> TRUST
+TAMP --> TRUST
 ```
 
 and independently determine what was intended to be deployed.
