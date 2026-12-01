@@ -69,18 +69,21 @@ However, the browser does not gain assurance regarding:
 
 In modern systems, content typically traverses a complex deployment pipeline:
 
-```text
-Source Repository
-       ↓
-CI/CD Pipeline
-       ↓
-Artifact Storage
-       ↓
-Content Distribution Network
-       ↓
-Web Server
-       ↓
-Browser
+```mermaid
+flowchart TD
+
+SRC["Source Repository"]
+CI["CI/CD Pipeline"]
+ART["Artifact Storage"]
+CDN["CDN"]
+WEB["Web Server"]
+B["Browser"]
+
+SRC --> CI
+CI --> ART
+ART --> CDN
+CDN --> WEB
+WEB --> B
 ```
 
 The browser currently assumes successful delivery from the origin implies publisher approval.
