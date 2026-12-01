@@ -10,7 +10,7 @@
 
 ## Abstract
 
-The modern web provides strong guarantees for origin authentication and transport security through HTTPS/TLS. Subresource Integrity (SRI) further provides cryptographic integrity protections for JavaScript and stylesheet resources.
+The modern web provides strong guarantees for origin authentication and transport security through [HTTPS/TLS](https://en.wikipedia.org/wiki/HTTPS). [Subresource Integrity (SRI)](https://en.wikipedia.org/wiki/Subresource_Integrity) further provides cryptographic integrity protections for JavaScript and stylesheet resources.
 
 However, current web standards do not provide a standardized mechanism for cryptographically verifying the publisher of a root HTML document.
 
@@ -91,7 +91,7 @@ This assumption becomes increasingly difficult to justify in modern supply chain
 
 ## 3. Existing Security Mechanisms
 
-### 3.1 HTTPS / TLS
+### 3.1 [HTTPS / TLS](https://en.wikipedia.org/wiki/HTTPS)
 
 TLS provides:
 
@@ -109,7 +109,7 @@ TLS does not answer:
 
 ---
 
-### 3.2 Subresource Integrity (SRI)
+### 3.2 [Subresource Integrity (SRI)](https://en.wikipedia.org/wiki/Subresource_Integrity)
 
 SRI allows the browser to verify the integrity of downloaded resources.
 
@@ -135,7 +135,7 @@ SRI therefore protects resource integrity but does not establish publisher prove
 
 ---
 
-### 3.3 Content Security Policy (CSP)
+### 3.3 [Content Security Policy (CSP)](https://en.wikipedia.org/wiki/Content_Security_Policy)
 
 Content Security Policy provides valuable protections against:
 
@@ -147,7 +147,7 @@ However, CSP does not establish artifact provenance or publisher identity.
 
 ---
 
-### 3.4 Signed HTTP Exchanges (SXG)
+### 3.4 [Signed HTTP Exchanges (SXG)](https://developer.chrome.com/blog/signed-exchanges)
 
 Signed HTTP Exchanges attempt to provide verifiable content delivery independent of transport.
 
