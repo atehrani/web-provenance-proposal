@@ -19,7 +19,26 @@ As software supply chain attacks continue to increase in frequency and sophistic
 This paper proposes a publisher attestation model for web applications in which the root document acts as a cryptographically verifiable trust anchor for all executable assets loaded by the application.
 
 ---
+## Table of Contents
 
+1. [Introduction](#1-introduction)
+2. [Problem Statement](#2-problem-statement)
+3. [Existing Security Mechanisms](#3-existing-security-mechanisms)
+   - [HTTPS / TLS](#31-https--tls)
+   - [Subresource Integrity (SRI)](#32-subresource-integrity-sri)
+   - [Content Security Policy (CSP)](#33-content-security-policy-csp)
+   - [Signed HTTP Exchanges (SXG)](#34-signed-http-exchanges-sxg)
+4. [Origin Trust Versus Publisher Trust](#4-origin-trust-versus-publisher-trust)
+5. [Proposed Publisher Attestation Model](#5-proposed-publisher-attestation-model)
+6. [Reference Architecture](#6-reference-architecture)
+7. [Security Properties](#7-security-properties)
+8. [Benefits for Supply Chain Security](#8-benefits-for-supply-chain-security)
+9. [Relationship to Existing Initiatives](#9-relationship-to-existing-initiatives)
+10. [Future Standardization Opportunities](#10-future-standardization-opportunities)
+11. [Open Questions](#11-open-questions)
+12. [Conclusion](#12-conclusion)
+
+---
 ## 1. Introduction
 
 The web has become one of the world's primary software delivery platforms. Increasingly, critical applications are deployed entirely through browsers, including healthcare systems, financial services, enterprise software, and government applications.
