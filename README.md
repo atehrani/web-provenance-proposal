@@ -484,12 +484,16 @@ Publisher attestation fills this gap.
 
 A signed root document combined with existing Subresource Integrity protections creates a **verifiable chain of trust**:
 
-```text
-Publisher Trust
-        +
-Origin Trust
-        +
-Asset Integrity
+```mermaid
+flowchart LR
+
+PT["Publisher Trust"]
+OT["Origin Trust"]
+AI["Asset Integrity"]
+
+PT --> APP["Trusted Web Application"]
+OT --> APP
+AI --> APP
 ```
 
 Such a model enables:
