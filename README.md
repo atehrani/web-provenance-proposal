@@ -90,6 +90,31 @@ The browser currently assumes successful delivery from the origin implies publis
 
 This assumption becomes increasingly difficult to justify in modern supply chain threat models.
 
+### Potential Supply Chain Attack Points
+
+```mermaid
+flowchart LR
+
+SRC["Source Repository"]
+BUILD["CI/CD Pipeline"]
+STORE["Artifact Storage"]
+CDN["CDN"]
+WEB["Web Server"]
+USER["Browser"]
+
+SRC --> BUILD
+BUILD --> STORE
+STORE --> CDN
+CDN --> WEB
+WEB --> USER
+
+ATTACK["Possible Compromise"]
+
+ATTACK -.-> BUILD
+ATTACK -.-> STORE
+ATTACK -.-> CDN
+ATTACK -.-> WEB
+```
 ---
 
 ## 3. Existing Security Mechanisms
@@ -136,6 +161,27 @@ If an attacker successfully modifies the root document, they may also modify the
 
 SRI therefore protects resource integrity but does not establish publisher provenance.
 
+### SRI Coverage Model
+
+```mermaid
+flowchart TD
+
+HTML["index.html"]
+JS["app.js"]
+CSS["site.css"]
+
+HTML --> JS
+HTML --> CSS
+
+SRI["SRI Validation"]
+
+SRI --> JS
+SRI --> CSS
+
+GAP["Root document is not protected by SRI"]
+
+HTML -.-> GAP
+```
 ---
 
 ### 3.3 [Content Security Policy (CSP)](https://en.wikipedia.org/wiki/Content_Security_Policy)
@@ -321,6 +367,22 @@ SRI --> CSS
 
 ## 7. Security Properties
 
+```mermaid
+flowchart LR
+
+SIG["Publisher Signature"]
+SRI["Subresource Integrity"]
+
+SIG --> PROV["Provenance"]
+SIG --> AUD["Auditability"]
+
+SRI --> TAMP["Tamper Detection"]
+
+PROV --> TRUST["Trusted Release"]
+AUD --> TRUST
+TAMP --> TRUST
+```
+
 ### 7.1 Publisher Attribution
 
 Organizations can demonstrate:
@@ -359,20 +421,22 @@ Years after deployment, an auditor may verify:
 ```mermaid
 flowchart LR
 
-SIG["Publisher Signature"]
-SRI["Subresource Integrity"]
+ART["Archived Release"]
+SIG["Digital Signature"]
+HTML["Root Document"]
+ASSETS["Referenced Assets"]
 
-SIG --> PROV["Provenance"]
-SIG --> AUD["Auditability"]
-
-SRI --> TAMP["Tamper Detection"]
-
-PROV --> TRUST["Trusted Release"]
-AUD --> TRUST
-TAMP --> TRUST
+ART --> SIG
+SIG --> HTML
+HTML --> ASSETS
 ```
 
-and independently determine what was intended to be deployed.
+and independently determine:
+
+- What was released
+- Who approved it
+- Whether the root document was modified
+- Whether the expected assets match the released version
 
 ---
 
