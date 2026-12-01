@@ -419,16 +419,21 @@ without requiring access to internal infrastructure.
 Years after deployment, an auditor may verify:
 
 ```mermaid
-flowchart LR
+flowchart TD
 
-ART["Archived Release"]
-SIG["Digital Signature"]
+AUD["Auditor"]
+
+SIG["Publisher Signature"]
 HTML["Root Document"]
-ASSETS["Referenced Assets"]
+SRI["SRI Hashes"]
+ASSETS["Application Assets"]
 
-ART --> SIG
+AUD --> SIG
+AUD --> HTML
+
 SIG --> HTML
-HTML --> ASSETS
+HTML --> SRI
+SRI --> ASSETS
 ```
 
 and independently determine:
@@ -569,4 +574,16 @@ Such a model enables:
 
 while remaining compatible with existing web security standards and deployment practices.
 
-The future web should provide assurances not only about **where content came from**, but also about **who approved it**.
+The modern web has successfully standardized origin trust and asset integrity.
+
+The next evolution of web trust should be publisher provenance.
+
+Origin trust answers:
+
+> Where did this content come from?
+
+Publisher trust answers:
+
+> Who approved this content?
+
+For security-sensitive and regulated environments, both questions matter.
